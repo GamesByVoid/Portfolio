@@ -24,6 +24,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070708'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23d8312d'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=Chakra+Petch:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
@@ -1380,6 +1381,16 @@
   html, body, .content-stage { -ms-overflow-style: none; scrollbar-width: none }
   html::-webkit-scrollbar, body::-webkit-scrollbar, .content-stage::-webkit-scrollbar { display: none; height: 0; width: 0 }
 </style>
+<style>
+  /* ===== Projects: compact list on top, selected project below ===== */
+  .pj-list { gap: 6px; margin-top: 16px }
+  .pj-media { margin-top: 24px; scroll-margin-top: 8px }
+  .pj-item { padding: 6px 12px 6px 6px }
+  .pj-thumb { width: 72px }
+  .pj-meta b { font-size: 18px }
+  .more-coming { margin-top: 6px; padding: 10px 14px }
+  .pj-thumb, .pj-poster { background-color: #0a0a0b }
+</style>
 </head>
 
 <body class="booting">
@@ -1427,9 +1438,9 @@
           <h2>PLAY THE<br><em>WORK.</em></h2>
           <p class="view-text">A released game should be playable before it is explained. Pick a project to see what it is, what I learned from it, and watch it in action.</p>
           <div class="pj-filters" id="pj-filters" role="group" aria-label="Filter projects"></div>
+          <div class="pj-list" id="pj-list"></div>
           <div class="pj-media" id="pj-media"></div>
           <div class="pj-detail" id="pj-detail"></div>
-          <div class="pj-list" id="pj-list"></div>
         </article>
         <article class="view" role="tabpanel" id="profile" aria-labelledby="tab-profile">
           <p class="view-kicker">ABOUT THE DEVELOPER</p>
@@ -1736,6 +1747,13 @@
     })();
   </script>
 <script>
+  /* tiny embedded list thumbnails (about 5 KB each) so the list appears instantly */
+  var THUMBS = {
+    remnants: 'data:image/jpeg;base64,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',
+    battleblaster: 'data:image/jpeg;base64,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'
+  };
+</script>
+<script>
   /* =====================================================================
      PROJECTS  -  edit this list to customise the Projects tab.
      Copy one { ... } block to add a project. Everything is optional
@@ -1745,7 +1763,8 @@
        status       any label you like: 'RELEASED', 'LEARNING', 'IN DEVELOPMENT'...
                     (filter buttons are created automatically from these)
        tag          small line under the title, e.g. 'UNREAL ENGINE 5 · SOLO'
-       image        cover image URL (used as thumbnail / video poster)
+       image        big cover image (video poster). Missing file = YouTube thumbnail
+       thumb        optional tiny image for the list (default: YouTube thumbnail)
        video        YouTube link (any style: watch?v=, youtu.be, shorts) - plays inside the page
        description  what the project is
        learned      list of things you learned from it
@@ -1760,7 +1779,8 @@
         title: 'Remnants',
         status: 'RELEASED',
         tag: 'Unreal Engine 5 · Lead developer',
-        image: 'Remnants.png',   // file in the same folder as index.html (change the name if yours is different)
+        image: 'Remnants.jpg',   // big cover (same folder as index.html). If the file is missing, the YouTube thumbnail is used
+        thumb: THUMBS.remnants,  // tiny embedded preview for the list (optional)
         video: 'https://www.youtube.com/watch?v=s94LNrzSras',
         description: 'My released game, built in Unreal Engine 5 as lead developer. Playable right now on itch.io.',
         learned: ['Unreal Engine AI systems', 'How to build environments in Unreal Engine'],
@@ -1782,7 +1802,8 @@
         title: 'BattleBlaster',
         status: 'LEARNING',
         tag: 'Unreal Engine 5 (C++) · Learning project',
-        image: 'BattleBlaster.png',
+        image: 'BattleBlaster.jpg',
+        thumb: THUMBS.battleblaster,
         video: 'https://www.youtube.com/watch?v=91yTpCuSkxo',
         description: 'A tank combat game developed using Unreal Engine 5 and C++.',
         learned: [
@@ -1860,7 +1881,19 @@
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
     function duck(on) { if (window.rkDuck) window.rkDuck(on); }
-    function thumb(p, q) { if (p.image) return p.image; var id = yt(p.video); return id ? 'https://i.ytimg.com/vi/' + id + '/' + (q || 'hqdefault') + '.jpg' : ''; }
+    function ytThumb(p, q) { var id = yt(p.video); return id ? 'https://i.ytimg.com/vi/' + id + '/' + (q || 'hqdefault') + '.jpg' : ''; }
+    function bigImg(p) { return p.image || ytThumb(p, 'hqdefault'); }
+    function listThumb(p) { return p.thumb || ytThumb(p, 'mqdefault') || p.image || ''; }
+    /* shows the tiny preview instantly, swaps in the big image when it has loaded, falls back to the YouTube thumbnail if the file is missing */
+    function setBg(node, p) {
+      var big = bigImg(p), fb = ytThumb(p, 'hqdefault');
+      if (p.thumb) node.style.backgroundImage = "url('" + p.thumb + "')";
+      if (!big) return;
+      var im = new Image();
+      im.onload = function () { node.style.backgroundImage = "url('" + big + "')"; };
+      im.onerror = function () { if (fb && fb !== big) node.style.backgroundImage = "url('" + fb + "')"; };
+      im.src = big;
+    }
     function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
     function visible() { var out = []; PROJECTS.forEach(function (p, i) { if (filter === 'ALL' || p.status === filter) out.push(i); }); return out; }
 
@@ -1876,7 +1909,7 @@
     }
 
     function renderMedia(play) {
-      var p = PROJECTS[cur], id = yt(p.video), img = thumb(p);
+      var p = PROJECTS[cur], id = yt(p.video), img = bigImg(p);
       mediaBox.innerHTML = '';
       if (id && play) {
         var f = document.createElement('iframe');
@@ -1887,7 +1920,7 @@
       window.rkVideo = false; duck(false);
       if (id) {
         var b = el('button', 'pj-poster'); b.type = 'button'; b.setAttribute('aria-label', 'Play ' + p.title);
-        if (img) b.style.backgroundImage = "url('" + img + "')";
+        setBg(b, p);
         b.innerHTML = '<i></i><span>PLAY GAMEPLAY</span>';
         b.addEventListener('click', function () { renderMedia(true); });
         mediaBox.appendChild(b);
@@ -1936,10 +1969,10 @@
       if (v.length > 1 || SHOW_NEXT_SLOT) list.appendChild(el('div', 'pj-list-label', '// ALL PROJECTS'));
       if (v.length > 1) v.forEach(function (i) {
         var p = PROJECTS[i], b = el('button', 'pj-item' + (i === cur ? ' on' : '')); b.type = 'button';
-        var t = el('span', 'pj-thumb'), tu = thumb(p, 'mqdefault'); if (tu) t.style.backgroundImage = "url('" + tu + "')";
+        var t = el('span', 'pj-thumb'), tu = listThumb(p); if (tu) t.style.backgroundImage = "url('" + tu + "')";
         var m = el('span', 'pj-meta'); m.appendChild(el('b', '', p.title)); m.appendChild(el('small', '', p.tag || ''));
         b.append(t, m, el('em', '', p.status || ''));
-        b.addEventListener('click', function () { cur = i; renderAll(); mediaBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        b.addEventListener('click', function () { cur = i; renderAll(); mediaBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
         list.appendChild(b);
       });
       if (SHOW_NEXT_SLOT) {
@@ -1957,11 +1990,13 @@
     var tb = document.querySelector('.home-telemetry b'); if (tb) tb.textContent = pad(released) + ' TITLE' + (released === 1 ? '' : 'S');
     document.querySelectorAll('.profile-data .data-row').forEach(function (r) { var l = r.querySelector('span'), v = r.querySelector('b'); if (l && v && l.textContent.trim() === 'RELEASED') v.textContent = pad(released) + ' game' + (released === 1 ? '' : 's') + ' / counting'; });
 
-    renderAll();
+    /* the project list is built the first time the Projects tab is opened (keeps the first page load light) */
+    var built = false;
+    function build() { if (!built) { built = true; renderAll(); } }
 
     /* leaving the tab stops the video */
     var _show = window.show;
-    window.show = function (id) { _show(id); if (id !== 'projects' && mediaBox.querySelector('iframe')) renderMedia(false); };
+    window.show = function (id) { _show(id); if (id === 'projects') build(); else if (mediaBox.querySelector('iframe')) renderMedia(false); };
   })();
 </script>
 <script>
